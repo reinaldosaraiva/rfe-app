@@ -6,10 +6,10 @@ from pydantic_settings import BaseSettings
 class Settings(BaseSettings):
     """Application settings."""
 
-    # Qdrant Cloud
-    QDRANT_URL: str = "https://5f8cd49b-088b-44a3-a936-8df4bcce5cdd.us-east4-0.gcp.cloud.qdrant.io:6333"
-    QDRANT_API_KEY: str = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2Nlc3MiOiJtIn0.O1YeyUERw-P4B--Gss_kWQjXxjexWcNCYJQInPwgpKE"
-    QDRANT_COLLECTION: str = "portarias_cge_pi"
+    # Qdrant (local or cloud - set via env vars)
+    QDRANT_URL: str = "http://localhost:6333"  # Override with QDRANT_URL env var
+    QDRANT_API_KEY: str = ""  # Set via QDRANT_API_KEY env var for Qdrant Cloud
+    QDRANT_COLLECTION: str = "rfe_documents"
 
     # LLM Providers
     ANTHROPIC_API_KEY: str = ""  # Set via ANTHROPIC_API_KEY env var
